@@ -14,7 +14,7 @@ def check_document(file_path):
     except PermissionError:
         return 'unreadable'
 
-def generate_report(expected_files, status,folder):
+def generate_report(expected_files, status):
     results = {
         "valid": 0,
         "empty": 0,
@@ -53,7 +53,7 @@ def main():
         file_status = check_document(file)
         status[file_name] = file_status
         print(f"{file_name} is {file_status}")
-    reports = generate_report(expected_files, status, folder)
+    reports = generate_report(expected_files, status)
     print("========== SUMMARY ==========")
     print_summary(reports)
 
