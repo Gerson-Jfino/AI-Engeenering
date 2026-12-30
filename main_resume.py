@@ -10,7 +10,7 @@ def check_document(file_path):
     else:
         return 'missing'
 
-def generate_report(expected_files, folder):
+def generate_report(expected_files, status,folder):
     results = {
         "valid": 0,
         "empty": 0,
@@ -18,7 +18,7 @@ def generate_report(expected_files, folder):
     }
     for file_name in expected_files:
         file = folder / file_name
-        file_status = check_document(file)
+        file_status = status[file_name]
         results[file_status] += 1
 
     return results
@@ -26,34 +26,30 @@ def generate_report(expected_files, folder):
 def print_summry(reports):
     print(f"Total documents: {sum(reports.values())}")
     for key, value in reports.items():
-        print(f"{key} documents: {value}")    
+        print(f"{key} documents: {value}") 
 
-folder = Path('documents')
+def main():
+    folder = Path('documents')
+    expected_files= [
+            'policy.txt',
+            'handbook.txt',
+            'report.txt'
+    ]   
+    if not folder.is_dir():
+        print(f"Invalid directory: {folder}")
+        raise SystemExit(1)
+    print('========== DOCUMENT REPORT ==========')
+    status = {}
 
-expected_files = [
-    'policy.txt',
-    'handbook.txt',
-    'report.txt'
-]
-if not folder.is_dir():
-    print(f"Invalid directory: {folder}")
-    raise SystemExit(1)
+    for file_name in expected_files:
+        file = folder / file_name
+        file_status = check_document(file)
+        status[file_name] = file_status
+        print(f"{file_name} is {file_status}")
+    reports = generate_report(expected_files, status, folder)
+    print("========== SUMMARY ==========")
+    print_summry(reports)
 
-print('========== DOCUMENT REPORT ==========')
-for file_name in expected_files:
-    file = folder / file_name
-    file_status = check_document(file)
-    if file_status == 'valid':
-        print(f"{file_name} is valid")
-    elif file_status == 'empty':
-        print(f"{file_name} is empty")
-    elif file_status == 'missing':
-        print(f"{file_name} is missing")
-reports = generate_report(expected_files, folder)
-print("========== SUMMARY ==========")
-# print(f"Total documents: {sum(reports.values())}")
-# print(f"Valid documents: {reports['valid']}")
-# print(f"Empty documents: {reports['empty']}")
-# print(f"Missing documents: {reports['missing']}")
-print_summry(reports)
+if __name__ == '__main__':
+    main()
 
