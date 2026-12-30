@@ -1,5 +1,5 @@
 from pathlib import Path
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent
 def check_document(file_path):
     try:    
         content = file_path.read_text(encoding='utf-8')
@@ -39,7 +39,8 @@ def main():
             'policy.txt',
             'handbook.txt',
             'report.txt',
-            'subfolder'
+            'subfolder',
+            'nonexistent.txt'
 
     ]   
     if not folder.is_dir():

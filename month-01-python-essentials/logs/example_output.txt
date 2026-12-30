@@ -3,10 +3,11 @@ policy.txt is valid
 handbook.txt is empty
 report.txt is unreadable
 subfolder is invalid
+nonexistent.txt is missing
 ========== SUMMARY ==========
-Total documents: 4
+Total documents: 5
 valid documents: 1
 empty documents: 1
-missing documents: 0
+missing documents: 1
 unreadable documents: 1
 invalid documents: 1
