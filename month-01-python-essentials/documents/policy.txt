@@ -1,0 +1,23 @@
+# Policy Title: Information Security & Acceptable Use Policy
+* **Policy ID:** SEC-001
+* **Effective Date:** January 1, 2027
+* **Owner:** IT & Security Department
+* **Review Cycle:** Annual
+
+## 1. Purpose
+This policy establishes rules to protect company data, systems, and devices from unauthorized access or loss.
+
+## 2. Scope
+Applies to all employees, contractors, and third-party vendors accessing company systems.
+
+## 3. Policy Statements
+* **Passwords:** All accounts must use strong passwords (minimum 12 characters) and Multi-Factor Authentication (MFA).
+* **Devices:** Company laptops must remain locked when unattended and have disk encryption enabled.
+* **Data Handling:** Confidential data must not be stored on personal devices or unapproved cloud drives.
+
+## 4. Responsibilities
+* **Employees:** Follow security rules and report suspicious emails or lost devices immediately.
+* **IT Department:** Provision access, monitor threats, and enforce compliance.
+
+## 5. Non-Compliance
+Violations of this policy may result in revoked system access or disciplinary action.

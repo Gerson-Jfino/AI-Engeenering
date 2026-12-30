@@ -11,7 +11,7 @@ def check_document(file_path):
         return 'invalid'
     except FileNotFoundError:
         return 'missing'
-    except PermissionError:
+    except (PermissionError, UnicodeDecodeError):
         return 'unreadable'
 
 def generate_report(expected_files, status):
@@ -34,7 +34,7 @@ def print_summary(reports):
         print(f"{key} documents: {value}") 
 
 def main():
-    folder = BASE_URL / 'documents'
+    folder = BASE_DIR / 'documents'
     expected_files= [
             'policy.txt',
             'handbook.txt',
