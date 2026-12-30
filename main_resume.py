@@ -1,20 +1,23 @@
 from pathlib import Path
 
 def check_document(file_path):
-    if file_path.is_file():
+    try:    
         content = file_path.read_text(encoding='utf-8')
         if content.strip():
             return 'valid'
         else:
             return 'empty'
-    else:
+    except FileNotFoundError:
         return 'missing'
+    except PermissionError:
+        return 'unreadable'
 
 def generate_report(expected_files, status,folder):
     results = {
         "valid": 0,
         "empty": 0,
-        "missing": 0
+        "missing": 0,
+        "unreadable": 0
     }
     for file_name in expected_files:
         file = folder / file_name
