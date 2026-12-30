@@ -7,6 +7,8 @@ def check_document(file_path):
             return 'valid'
         else:
             return 'empty'
+    except IsADirectoryError:
+        return 'invalid'
     except FileNotFoundError:
         return 'missing'
     except PermissionError:
@@ -17,16 +19,16 @@ def generate_report(expected_files, status,folder):
         "valid": 0,
         "empty": 0,
         "missing": 0,
-        "unreadable": 0
+        "unreadable": 0,
+        "invalid": 0
     }
     for file_name in expected_files:
-        file = folder / file_name
         file_status = status[file_name]
         results[file_status] += 1
 
     return results
 
-def print_summry(reports):
+def print_summary(reports):
     print(f"Total documents: {sum(reports.values())}")
     for key, value in reports.items():
         print(f"{key} documents: {value}") 
@@ -36,7 +38,9 @@ def main():
     expected_files= [
             'policy.txt',
             'handbook.txt',
-            'report.txt'
+            'report.txt',
+            'subfolder'
+
     ]   
     if not folder.is_dir():
         print(f"Invalid directory: {folder}")
@@ -51,7 +55,7 @@ def main():
         print(f"{file_name} is {file_status}")
     reports = generate_report(expected_files, status, folder)
     print("========== SUMMARY ==========")
-    print_summry(reports)
+    print_summary(reports)
 
 if __name__ == '__main__':
     main()
